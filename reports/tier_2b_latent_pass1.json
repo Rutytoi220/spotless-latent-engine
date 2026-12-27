@@ -1,0 +1,76 @@
+{
+  "tier": "2b",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "quant": "bf16",
+  "d_model": 2048,
+  "bottleneck": 256,
+  "eval_items": 16,
+  "train_steps": 80,
+  "peak_vram_gb": 6.018,
+  "elapsed_sec": 50.97,
+  "ablations": {
+    "text_cot": {
+      "accuracy": 0.0625,
+      "correct": 1,
+      "total": 16,
+      "mean_latency_ms": 1757.25,
+      "mean_tokens": 79.44,
+      "mean_k_used": 0.0,
+      "speedup_vs_cot": 1.0
+    },
+    "k0_direct": {
+      "accuracy": 0.3125,
+      "correct": 5,
+      "total": 16,
+      "mean_latency_ms": 122.4,
+      "mean_tokens": 4.94,
+      "mean_k_used": 0.0,
+      "speedup_vs_cot": 14.36
+    },
+    "pause_k4": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "total": 16,
+      "mean_latency_ms": 63.65,
+      "mean_tokens": 2.0,
+      "mean_k_used": 4.0,
+      "speedup_vs_cot": 27.61
+    },
+    "latent_k1": {
+      "accuracy": 0.3125,
+      "correct": 5,
+      "total": 16,
+      "mean_latency_ms": 83.46,
+      "mean_tokens": 2.62,
+      "mean_k_used": 1.0,
+      "speedup_vs_cot": 21.05
+    },
+    "latent_k2": {
+      "accuracy": 0.3125,
+      "correct": 5,
+      "total": 16,
+      "mean_latency_ms": 82.88,
+      "mean_tokens": 2.62,
+      "mean_k_used": 2.0,
+      "speedup_vs_cot": 21.2
+    },
+    "latent_k4": {
+      "accuracy": 0.375,
+      "correct": 6,
+      "total": 16,
+      "mean_latency_ms": 87.55,
+      "mean_tokens": 2.75,
+      "mean_k_used": 4.0,
+      "speedup_vs_cot": 20.07
+    },
+    "adaptive_k": {
+      "accuracy": 0.375,
+      "correct": 6,
+      "total": 16,
+      "mean_latency_ms": 90.34,
+      "mean_tokens": 2.75,
+      "mean_k_used": 3.75,
+      "speedup_vs_cot": 19.45
+    }
+  }
+}
