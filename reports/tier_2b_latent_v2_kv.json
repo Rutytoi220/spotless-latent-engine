@@ -1,0 +1,105 @@
+{
+  "tier": "2b",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "quant": "bf16",
+  "d_model": 2048,
+  "eval_items": 100,
+  "train_steps": 120,
+  "true_kv_recurrence": true,
+  "fixed_pause_control": true,
+  "peak_vram_gb": 4.2736,
+  "elapsed_sec": 679.38,
+  "ablations": {
+    "text_cot": {
+      "accuracy": 0.18,
+      "ci95": [
+        0.117,
+        0.2667
+      ],
+      "correct": 18,
+      "total": 100,
+      "mean_latency_ms": 5457.25,
+      "mean_tokens": 254.97,
+      "mean_k_used": 0.0,
+      "speedup_vs_cot": 1.0
+    },
+    "k0_direct": {
+      "accuracy": 0.33,
+      "ci95": [
+        0.2456,
+        0.4269
+      ],
+      "correct": 33,
+      "total": 100,
+      "mean_latency_ms": 128.11,
+      "mean_tokens": 5.15,
+      "mean_k_used": 0.0,
+      "speedup_vs_cot": 42.6
+    },
+    "pause_k4": {
+      "accuracy": 0.3,
+      "ci95": [
+        0.2189,
+        0.3958
+      ],
+      "correct": 30,
+      "total": 100,
+      "mean_latency_ms": 311.15,
+      "mean_tokens": 11.17,
+      "mean_k_used": 4.0,
+      "speedup_vs_cot": 17.54
+    },
+    "latent_k1": {
+      "accuracy": 0.34,
+      "ci95": [
+        0.2546,
+        0.4372
+      ],
+      "correct": 34,
+      "total": 100,
+      "mean_latency_ms": 127.0,
+      "mean_tokens": 4.53,
+      "mean_k_used": 1.0,
+      "speedup_vs_cot": 42.97
+    },
+    "latent_k2": {
+      "accuracy": 0.34,
+      "ci95": [
+        0.2546,
+        0.4372
+      ],
+      "correct": 34,
+      "total": 100,
+      "mean_latency_ms": 161.02,
+      "mean_tokens": 5.34,
+      "mean_k_used": 2.0,
+      "speedup_vs_cot": 33.89
+    },
+    "latent_k4": {
+      "accuracy": 0.34,
+      "ci95": [
+        0.2546,
+        0.4372
+      ],
+      "correct": 34,
+      "total": 100,
+      "mean_latency_ms": 150.26,
+      "mean_tokens": 3.25,
+      "mean_k_used": 4.0,
+      "speedup_vs_cot": 36.32
+    },
+    "adaptive_k": {
+      "accuracy": 0.34,
+      "ci95": [
+        0.2546,
+        0.4372
+      ],
+      "correct": 34,
+      "total": 100,
+      "mean_latency_ms": 150.57,
+      "mean_tokens": 3.25,
+      "mean_k_used": 4.0,
+      "speedup_vs_cot": 36.24
+    }
+  }
+}

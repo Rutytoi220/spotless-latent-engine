@@ -7,3 +7,8 @@ checkpoints/*.pt
 *.log
 *.tmp
 hf_release/
+
+# Overnight run local artifacts
+logs/
+checkpoints/
+*.pt

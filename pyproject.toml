@@ -1,0 +1,25 @@
+[project]
+name = "spotless-latent-engine"
+version = "0.2.0"
+description = "Multi-tier continuous latent reasoning engine with uncontaminated eval_suite_v2"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.45.0",
+    "bitsandbytes>=0.43.0",
+    "accelerate>=0.30.0",
+]
+
+[project.scripts]
+spotless-latent-eval = "eval_suite_v2:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["eval_suite_v2", "coconut_engine"]
+
+[tool.setuptools.packages.find]
+include = ["spotless_latent*"]
