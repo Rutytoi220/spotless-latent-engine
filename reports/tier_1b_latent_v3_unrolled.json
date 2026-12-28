@@ -1,0 +1,148 @@
+{
+  "tier": "1b",
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "eval_items": 70,
+  "peak_vram_gb": 1.6439,
+  "k0_direct_audit": {
+    "accuracy": 0.0,
+    "ci95": [
+      0.0,
+      0.052
+    ],
+    "mean_latency_ms": 285.22,
+    "mean_tokens": 11.43,
+    "sample_outputs": [
+      {
+        "prompt": "A sensor logs 7 events per minute for 2 hours and 19 minutes",
+        "expected": "973",
+        "raw_out": "1400",
+        "ok": false
+      },
+      {
+        "prompt": "A sensor logs 9 events per minute for 2 hours and 29 minutes",
+        "expected": "1341",
+        "raw_out": "9 events/minute * 2 hours * 60 minutes = 1080 events/minute\n1080 events/minute *",
+        "ok": false
+      },
+      {
+        "prompt": "A sensor logs 3 events per minute for 5 hours and 31 minutes",
+        "expected": "993",
+        "raw_out": "31 + 3 = 34 events.",
+        "ok": false
+      }
+    ]
+  },
+  "text_cot_fair": {
+    "max_new_tokens": 1024,
+    "eval_subset_n": 20,
+    "accuracy": 0.1,
+    "ci95": [
+      0.0279,
+      0.301
+    ],
+    "truncation_rate": 1.0,
+    "mean_latency_ms": 22133.74,
+    "mean_tokens": 1024.0
+  },
+  "unrolled_gated_rmsnorm": {
+    "k1": {
+      "accuracy": 0.2857,
+      "ci95": [
+        0.1932,
+        0.4005
+      ],
+      "correct": 20,
+      "total": 70,
+      "mean_latency_ms": 60.59,
+      "mean_tokens": 2.46
+    },
+    "k2": {
+      "accuracy": 0.2857,
+      "ci95": [
+        0.1932,
+        0.4005
+      ],
+      "correct": 20,
+      "total": 70,
+      "mean_latency_ms": 61.28,
+      "mean_tokens": 2.46
+    },
+    "k4": {
+      "accuracy": 0.2857,
+      "ci95": [
+        0.1932,
+        0.4005
+      ],
+      "correct": 20,
+      "total": 70,
+      "mean_latency_ms": 61.14,
+      "mean_tokens": 2.46,
+      "k4_norm_drift": [
+        {
+          "k": 1,
+          "norm": 31.9911,
+          "cos_to_prev": 0.99997,
+          "cos_to_h0": 0.99997,
+          "alpha": 0.09555
+        },
+        {
+          "k": 2,
+          "norm": 31.992,
+          "cos_to_prev": 0.99998,
+          "cos_to_h0": 0.9999,
+          "alpha": 0.09555
+        },
+        {
+          "k": 3,
+          "norm": 31.993,
+          "cos_to_prev": 0.99998,
+          "cos_to_h0": 0.99979,
+          "alpha": 0.09555
+        },
+        {
+          "k": 4,
+          "norm": 31.9945,
+          "cos_to_prev": 0.99998,
+          "cos_to_h0": 0.99962,
+          "alpha": 0.09555
+        }
+      ]
+    },
+    "train_final_k4_drift": [
+      {
+        "k": 1,
+        "norm": 31.9989,
+        "cos_to_prev": 0.99975,
+        "cos_to_h0": 0.99975,
+        "alpha": 0.09591
+      },
+      {
+        "k": 2,
+        "norm": 32.0019,
+        "cos_to_prev": 0.99975,
+        "cos_to_h0": 0.99902,
+        "alpha": 0.09591
+      },
+      {
+        "k": 3,
+        "norm": 32.0051,
+        "cos_to_prev": 0.99973,
+        "cos_to_h0": 0.99774,
+        "alpha": 0.09591
+      },
+      {
+        "k": 4,
+        "norm": 32.008,
+        "cos_to_prev": 0.99976,
+        "cos_to_h0": 0.99604,
+        "alpha": 0.09591
+      }
+    ]
+  },
+  "temporal_latent_cell_gui": {
+    "n": 100,
+    "with_temporal_cell_acc": 1.0,
+    "without_memory_acc": 0.24,
+    "gain": 0.76
+  }
+}
