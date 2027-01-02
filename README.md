@@ -195,3 +195,9 @@ print(tokenizer.decode(tokens, skip_special_tokens=True).strip())
 
 Apache-2.0 License. If you use this work in your interpretability and continuous reasoning research, please cite this repository.
 ](https://share.gemini.google/EMF6SmugfyTE)](https://share.gemini.google/EMF6SmugfyTE)
+
+## One-Line Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Rutytoi220/spotless-latent-engine/feat/spotless-v4/install.sh | bash
+```
